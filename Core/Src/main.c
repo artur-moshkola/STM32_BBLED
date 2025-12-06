@@ -101,7 +101,7 @@ int main(void)
   bb_blink_init();
   bb_keys_init();
   bb_led_init();
-  bb_led_set_handler(bb_led_fhdl_running);
+  bb_led_set_handler(bb_led_fhdl_xmass);
 
   /* USER CODE END 2 */
 
@@ -131,7 +131,7 @@ int main(void)
 	  if (bb_keys_check_reset(BTN_X)) {
 		  bb_blink_pattern = 0b101010;
 		  iatick = btick = tick; bi = 1;
-		  bb_led_set_handler(bb_led_fhdl_running);
+		  bb_led_set_handler(bb_led_fhdl_xmass);
 	  }
 	  if (bb_keys_check_reset(BTN_R)) {
 		  bb_blink_pattern = 0b10101010;
@@ -161,7 +161,7 @@ int main(void)
 		  bi = 0;
 		  bb_blink_init();
 	  }
-	  if (tick - iatick > 90000) {
+	  if (tick - iatick > 1800000) {
 		  bb_led_set_handler(bb_led_fhdl_standby);
 	  }
 
